@@ -1,0 +1,274 @@
+; ============================================================
+; NEOPOLILENGUA FUNCIONAL — Gramática Formal BNF
+; ============================================================
+; Autor: Eto Demerzel (Gustavo Silva Da Costa)
+; Versión: 1.0.0
+; Licencia: CC BY-NC-SA 4.0
+;
+; Esta gramática define la estructura formal de la composición
+; funcional neopolilingüe: un sistema donde cada idioma cumple
+; un rol estructural no intercambiable dentro de un texto
+; fusionado único.
+;
+; Idiomas nucleares (Core-4):
+;   EN = English  → estructura lógica, conectores, flujo
+;   DE = Deutsch  → terminología técnica, precisión mecánica
+;   ES = Español  → carga emocional, énfasis, intención
+;   JA = 日本語   → imperativos, prohibiciones, jerarquía
+;
+; Restricciones:
+;   - Mínimo 3 idiomas por prompt (MIN_LANG >= 3)
+;   - Imperativos/prohibiciones DEBEN usar JA
+;   - Sin traducciones paralelas (no columnas bilingües)
+;   - Redundancia solo si cada capa añade semántica distinta
+; ============================================================
+
+; ═══════════════════════════════════════════════════════
+; 1. ESTRUCTURA PRINCIPAL
+; ═══════════════════════════════════════════════════════
+
+<prompt>                ::= <segment-sequence> <terminator>?
+
+<segment-sequence>      ::= <segment>
+                          | <segment> <connector> <segment-sequence>
+                          | <segment> <punctuation> <segment-sequence>
+
+<segment>               ::= <structural-seg>
+                          | <technical-seg>
+                          | <emotional-seg>
+                          | <imperative-seg>
+                          | <evidential-seg>
+                          | <redundancy-layer>
+
+; ═══════════════════════════════════════════════════════
+; 2. SEGMENTOS FUNCIONALES POR IDIOMA
+; ═══════════════════════════════════════════════════════
+
+; --- EN: Estructura y flujo lógico ---
+<structural-seg>        ::= <en-subject> <en-verb> <complement>?
+                          | <en-connector> <segment>
+                          | <en-clause>
+
+<en-subject>            ::= <en-determiner>? <en-noun-phrase>
+<en-verb>               ::= <en-word>+
+<en-clause>             ::= <en-word>+
+<en-connector>          ::= "and" | "but" | "or" | "therefore"
+                          | "however" | "thus" | "where" | "when"
+                          | "every" | "each" | "all" | "no"
+<en-determiner>         ::= "the" | "a" | "an" | "every" | "each" | "all"
+<en-noun-phrase>        ::= <en-word> | <en-word> <en-word>
+<en-word>               ::= [A-Za-z]+
+
+; --- DE: Terminología técnica y precisión ---
+<technical-seg>         ::= <de-compound-noun>
+                          | <de-verb-phrase>
+                          | <de-technical-clause>
+
+<de-compound-noun>      ::= <de-word>
+                          | <de-word> <de-word>
+<de-verb-phrase>        ::= <de-modal>? <de-verb> <de-complement>?
+<de-technical-clause>   ::= <de-word>+
+<de-modal>              ::= "müssen" | "sollen" | "können" | "dürfen"
+<de-verb>               ::= <de-word>
+<de-complement>         ::= <de-word>+
+<de-word>               ::= [A-Za-zÄÖÜäöüß]+
+
+; --- ES: Carga emocional y expresividad ---
+<emotional-seg>         ::= <es-phrase>
+                          | <es-intensifier> <es-phrase>
+
+<es-phrase>             ::= <es-word>+
+<es-intensifier>        ::= "con" | "sin" | "absoluta" | "total"
+                          | "plena" | "máxima" | "profunda"
+<es-word>               ::= [A-Za-záéíóúñÁÉÍÓÚÑ]+
+
+; --- JA: Imperativos, prohibiciones, jerarquía ---
+<imperative-seg>        ::= <ja-command>
+                          | <ja-prohibition>
+                          | <ja-hierarchy>
+
+<ja-command>            ::= <ja-phrase> <ja-obligation-suffix>
+<ja-prohibition>        ::= <ja-phrase> <ja-prohibition-suffix>
+<ja-hierarchy>          ::= <ja-phrase> <ja-honorific-form>
+
+<ja-obligation-suffix>  ::= "しなければならない"       ; must do
+                          | "せよ"                     ; imperative (formal)
+                          | "すべきである"              ; should do
+                          | "べし"                     ; classical imperative
+                          | "なければならない"          ; must (negative condition)
+
+<ja-prohibition-suffix> ::= "してはならない"            ; must not do
+                          | "してはいけない"            ; prohibited
+                          | "禁止されている"            ; is prohibited
+                          | "排除されるべきである"       ; should be eliminated
+                          | "許されない"               ; not permitted
+
+<ja-honorific-form>     ::= "である"                   ; formal copula
+                          | "でございます"              ; very formal
+                          | "なり"                     ; classical assertion
+
+<ja-phrase>             ::= <ja-char>+
+<ja-char>               ::= [\u3040-\u309F]            ; hiragana
+                          | [\u30A0-\u30FF]            ; katakana
+                          | [\u4E00-\u9FFF]            ; kanji
+                          | [\u3000-\u303F]            ; CJK punctuation
+
+; ═══════════════════════════════════════════════════════
+; 3. IDIOMAS EXTENDIDOS (Tabla de Combinaciones)
+; ═══════════════════════════════════════════════════════
+
+<evidential-seg>        ::= <indigenous-evidential>
+                          | <extended-lang-seg>
+
+; Marcadores evidenciales (Pirahã, Tuyuca, Ojibwe)
+<indigenous-evidential>  ::= <evidential-direct>       ; "lo vi yo mismo"
+                          | <evidential-inferred>      ; "lo deduzco"
+                          | <evidential-reported>      ; "me lo contaron"
+
+<evidential-direct>     ::= <word>+ "-xáagahá"         ; Pirahã: testigo directo
+<evidential-inferred>   ::= <word>+ <tuyuca-suffix>    ; Tuyuca: inferido
+<evidential-reported>   ::= <word>+ <tuyuca-hearsay>   ; Tuyuca: reportado
+
+<tuyuca-suffix>         ::= "-yigí"                    ; visual evidence
+                          | "-tirí"                    ; non-visual evidence
+<tuyuca-hearsay>        ::= "-yigü"                    ; reported/hearsay
+
+; Segmentos de idiomas extendidos
+<extended-lang-seg>     ::= <fr-seg>                   ; Francés: diplomacia
+                          | <ru-seg>                   ; Ruso: profundidad
+                          | <ar-seg>                   ; Árabe: solemnidad
+                          | <ko-seg>                   ; Coreano: sensibilidad
+                          | <zh-seg>                   ; Mandarín: densidad
+                          | <fi-seg>                   ; Finés: resiliencia
+                          | <eu-seg>                   ; Euskera: neutralidad
+                          | <qu-seg>                   ; Quechua: ecología
+
+<fr-seg>                ::= <fr-word>+
+<ru-seg>                ::= <cyrillic-word>+
+<ar-seg>                ::= <arabic-word>+
+<ko-seg>                ::= <hangul-word>+
+<zh-seg>                ::= <hanzi-word>+
+<fi-seg>                ::= <fi-word>+
+<eu-seg>                ::= <eu-word>+
+<qu-seg>                ::= <qu-word>+
+
+; ═══════════════════════════════════════════════════════
+; 4. REDUNDANCIA ENRIQUECEDORA
+; ═══════════════════════════════════════════════════════
+
+; Permitida SOLO si cada capa añade semántica distinta
+; Ejemplo válido:
+;   "Fortaleza criptográfica activada"     (ES: concepto)
+;   "KRYPTOGRAPHISCHE FESTUNG asegurada"   (DE: técnico)
+;   "要塞が稼働中"                          (JA: operacional)
+;
+; Ejemplo INVÁLIDO:
+;   "Security activated"                    (EN: concepto)
+;   "Seguridad activada"                    (ES: mismo concepto = REDUNDANCIA VACÍA)
+
+<redundancy-layer>      ::= <segment> <layer-separator> <segment>
+                            ; constraint: segments.language != same
+                            ; constraint: segments.semantic_role != same
+
+<layer-separator>       ::= " – " | " — " | " | " | ", "
+
+; ═══════════════════════════════════════════════════════
+; 5. CONECTORES Y TERMINADORES
+; ═══════════════════════════════════════════════════════
+
+<connector>             ::= <en-connector>
+                          | <transition-marker>
+                          | <whitespace>
+
+<transition-marker>     ::= "==>" | "→" | "⟹" | ":::"
+
+<punctuation>           ::= "." | "," | ";" | ":" | "—" | "–"
+                          | "。" | "、" | "！"         ; JA punctuation
+
+<terminator>            ::= "." | "。" | <newline>
+
+<whitespace>            ::= " "+
+<newline>               ::= "\n"
+<word>                  ::= [^\s.,;:!?]+
+
+; ═══════════════════════════════════════════════════════
+; 6. RESTRICCIONES SEMÁNTICAS (Meta-reglas)
+; ═══════════════════════════════════════════════════════
+
+; R1: MIN_LANG_COUNT >= 3
+;     Un prompt válido DEBE contener segmentos de al menos
+;     3 idiomas distintos.
+;
+; R2: IMPERATIVE_LANG = JA
+;     Todo comando, prohibición o regla jerárquica DEBE
+;     expresarse en japonés formal (keigo o equivalente).
+;
+; R3: NO_PARALLEL_TRANSLATION
+;     Ningún segmento puede ser traducción literal de otro
+;     segmento en el mismo prompt.
+;
+; R4: FUNCTIONAL_DISTRIBUTION
+;     Cada idioma se usa SOLO para su rol asignado:
+;       EN → estructura   DE → técnico
+;       ES → emocional    JA → imperativo
+;     Excepciones: idiomas extendidos según Tabla de Combinaciones.
+;
+; R5: ENRICHING_REDUNDANCY_ONLY
+;     Repetición permitida SOLO si cada instancia aporta
+;     una capa semántica distinta (conceptual ≠ técnica ≠ operacional).
+;
+; R6: COMPOSITE_FLOW
+;     El texto resultante debe leerse como un idioma emergente,
+;     no como fragmentos pegados. Fluidez funcional obligatoria.
+;
+; R7: CONTEXT_ADAPTIVE
+;     La distribución puede variar por sección:
+;       - Sección algorítmica → más DE
+;       - Sección narrativa  → más ES
+;       - Sección de reglas  → más JA
+;
+; R8: EVIDENTIAL_TRANSPARENCY (opcional)
+;     Si se usan marcadores evidenciales, el prompt debe
+;     indicar la fuente del conocimiento (directo/inferido/reportado).
+
+; ═══════════════════════════════════════════════════════
+; 7. EJEMPLOS CANÓNICOS
+; ═══════════════════════════════════════════════════════
+
+; Ejemplo 1 (Core-4 mínimo):
+; "Every Schlüssel must be designed con intención absoluta
+;  and 誤用を防止しなければならない."
+;
+; Parse:
+;   <structural-seg>  "Every ... must be designed"  (EN)
+;   <technical-seg>   "Schlüssel"                   (DE)
+;   <emotional-seg>   "con intención absoluta"      (ES)
+;   <en-connector>    "and"                         (EN)
+;   <imperative-seg>  "誤用を防止しなければならない"   (JA)
+;
+; Validación: 4 idiomas ✓, imperativo en JA ✓, sin paralelos ✓
+
+; Ejemplo 2 (Redundancia enriquecedora):
+; "Fortaleza criptográfica activada –
+;  KRYPTOGRAPHISCHE FESTUNG asegurada –
+;  要塞が稼働中"
+;
+; Parse:
+;   <emotional-seg>   "Fortaleza criptográfica activada"     (ES: concepto)
+;   <layer-separator>  " – "
+;   <technical-seg>   "KRYPTOGRAPHISCHE FESTUNG asegurada"   (DE: técnico)
+;   <layer-separator>  " – "
+;   <imperative-seg>  "要塞が稼働中"                          (JA: operacional)
+;
+; Validación: 3 idiomas ✓, 3 capas semánticas distintas ✓
+
+; Ejemplo 3 (Con evidencial):
+; "All Schlüssel müssen cumplir función criptosegura
+;  sin excepción alguna. 使用しなければならない、絶対に。"
+;
+; Parse:
+;   <structural-seg>  "All ... müssen"             (EN+DE: estructura+proceso)
+;   <emotional-seg>   "cumplir función criptosegura sin excepción alguna" (ES)
+;   <imperative-seg>  "使用しなければならない、絶対に"  (JA: mandato absoluto)
+;
+; Validación: 4 idiomas ✓, mandato en JA ✓, flujo compuesto ✓
