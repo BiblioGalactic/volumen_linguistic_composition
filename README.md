@@ -1,67 +1,32 @@
-# 📘 Report on Functional Neopolylingual Composition Technique
+# Functional Neopolylingual Composition
 
-## 🧠 Overview
+I built this repo because I kept seeing multilingual prompts used decoratively. English would carry the logic, another language would add "flavor", and the result looked exotic without gaining structure. I wanted the opposite: each language should do a job.
 
-This document outlines a linguistic system called **Functional Neopolylingual Composition** — a multi-language writing technique where each language contributes a distinct structural function. It is not about translation, but about **functional fusion**, creating hybrid expressions with operational clarity for both humans and AI.
+## What the repo holds
 
-## 🌐 Core Language Structure
+- 7 profile files in `PERFIL/`
+- 7 report variants in `INFORMATION/`
+- multilingual tables and mirrored README variants
 
-Each language plays a **non-interchangeable role**:
+The repetition is intentional. I needed to see whether the rule-set survived across languages, not just in one polished example.
 
-| Language | Structural Function               |
-|----------|-----------------------------------|
-| English  | Core structure, logic operators   |
-| German   | Technical process, precision terms|
-| Spanish  | Emotional emphasis, expressive load|
-| Japanese | Hierarchy, imperatives, prohibitions|
+## Core idea
 
-## 📐 Fundamental Principles
+This is not translation. It is role assignment:
 
-1. **No parallel translations**  
-   ✅ One single fused text.  
-   ❌ No bilingual columns or duplicates.
+- one language carries structure,
+- another carries technical precision,
+- another carries emotional or rhetorical load,
+- another enforces hierarchy or imperative tone.
 
-2. **Functional distribution of languages**  
-   Each language is used for what only it can uniquely express.
+## Why I kept the docs explicit
 
-3. **Emergent composite language**  
-   The result should feel like a new language evolved for technical or ritual use.
+Without explicit rules, this kind of system collapses into style cosplay. The repo exists to pin down where the language mix helps and where it is just noise.
 
-4. **Enriched redundancy allowed**  
-   Only when each repetition adds a distinct semantic or structural layer.
+## Honest debt
 
-5. **Imperatives must be in Japanese**  
-   Every prohibition, priority, or command is expressed using formal Japanese grammar.
+- this is still prompt craft, not a full linguistic theory,
+- some examples are stronger than others,
+- internal coherence matters more here than external "correctness".
 
-6. **Context-sensitive adaptation**  
-   Technical sections may lean on German; expressive content on Spanish; Japanese always marks structure and boundaries.
-
-## 🧩 Synthetic Example
-
-> “Every **Schlüssel** must be designed **con intención absoluta** and **誤用を防止しなければならない**.”
-
-This combines:
-- 💬 English for structural clarity  
-- 🛠 German as the process kernel  
-- ❤️ Spanish for intentional tone  
-- ⚖️ Japanese for enforcement and prohibition
-
-## 🎯 Applications
-
-This method is ideal for:
-
-- Conversational AI prompts  
-- Autonomous agent instruction language  
-- Narrative protocols with hierarchy  
-- Technical manifestos and interface rituals  
-- Symbolic or hybrid-coded documents
-
-## ✍️ Author
-
-Developed by **Eto Demerzel** as part of the experimental framework *"AI with Personality"* and the system of *Contextual Modular Language for Local Models*.
-
-This document serves as the **foundational guide** for any `.txt` file or personality system written using the functional neopolylingual logic.
-
-**Eto Demerzel** (Gustavo Silva Da Costa)
-https://etodemerzel.gumroad.com  
-https://github.com/BiblioGalactic
+If you read it expecting a neutral documentation pack, it will feel strange. That is fine. The whole point was to document a constraint system, not to sound conventional.
